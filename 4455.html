@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stock to Survive</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Orbitron', sans-serif;
+      background: #0d1117;
+      color: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #ff1801;
+      padding: 1rem 0;
+      text-align: center;
+    }
+
+    .logo-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-container img {
+      width: 2cm;
+      height: 2cm;
+    }
+
+    .logo-container span {
+      margin-top: 0.3rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .market {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 2rem;
+      gap: 1rem;
+    }
+
+    .stock-card {
+      background: #161b22;
+      border: 2px solid #30363d;
+      border-radius: 12px;
+      padding: 1rem;
+      width: 220px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .stock-card:hover {
+      transform: scale(1.03);
+    }
+
+    .driver-name {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .price {
+      margin: 0.5rem 0;
+      font-size: 1.4rem;
+      color: #58a6ff;
+      transition: color 0.3s;
+    }
+
+    .flash-up {
+      color: #00ff7f !important;
+    }
+
+    .flash-down {
+      color: #ff5e5e !important;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 1rem;
+    }
+
+    button {
+      background: #238636;
+      border: none;
+      color: white;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    button.sell {
+      background: #da3633;
+    }
+
+    #ticker {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: #ff1801;
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      font-family: 'Orbitron', sans-serif;
+      overflow: hidden;
+      padding: 0.5rem 0;
+      z-index: 999;
+    }
+
+    #ticker-text {
+      display: inline-block;
+      white-space: nowrap;
+      padding-left: 100%;
+      box-sizing: content-box;
+      animation: ticker-scroll 25s linear infinite;
+    }
+
+    @keyframes ticker-scroll {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <img src="logo.png" alt="Logo">
+      
+    </div>
+  </header>
+
+  <section class="market" id="market"></section>
+
+  <div id="ticker">
+    <div id="ticker-text">
+      <span id="ticker-line">Loading meme market...</span>
+    </div>
+  </div>
+
+  <script>
+    const drivers = [
+      {
+        name: "Max Verstappen",
+        price: getRandomPrice(),
+        buyQuote: "I'm not here to finish second.",
+        sellQuote: "Let them through? Nah."
+      },
+      {
+        name: "Charles Leclerc",
+        price: getRandomPrice(),
+        buyQuote: "I trust the team... maybe.",
+        sellQuote: "Why did I sell? WHY?!"
+      },
+      {
+        name: "Lewis Hamilton",
+        price: getRandomPrice(),
+        buyQuote: "Still I Rise. I'm buying.",
+        sellQuote: "These tyres are gone!"
+      },
+      {
+        name: "Fernando Alonso",
+        price: getRandomPrice(),
+        buyQuote: "I'm back... and I'm buying.",
+        sellQuote: "Always the wrong strategy!"
+      },
+      {
+        name: "🏛 FIA",
+        price: getRandomPrice(),
+        buyQuote: "We are investigating this purchase.",
+        sellQuote: "No further action necessary."
+      },
+      {
+        name: "Lando Norris",
+        price: getRandomPrice(),
+        buyQuote: "Let’s send it!",
+        sellQuote: "Box box... for my emotions."
+      },
+      {
+        name: "George Russell",
+        price: getRandomPrice(),
+        buyQuote: "I'm Mr. Consistent. Trust me.",
+        sellQuote: "Was that my fault? Probably not."
+      },
+      {
+        name: "Oscar Piastri",
+        price: getRandomPrice(),
+        buyQuote: "Quietly climbing the market.",
+        sellQuote: "Wait… I was doing fine!"
+      },
+      {
+        name: "Carlos Sainz",
+        price: getRandomPrice(),
+        buyQuote: "Smooth operator... making smooth buys.",
+        sellQuote: "Noooo! Not again, Ferrari!"
+      }
+    ];
+
+    const newsHeadlines = [
+      "BREAKING: Ferrari accidentally buys FIA shares.",
+      "Latifi crashes the stock market again!",
+      "Hamilton says 'my tyres are gone' during crypto dip.",
+      "Toto denies insider trading. Again.",
+      "Verstappen refuses to let anyone pass in portfolio.",
+      "Sainz: 'I was smooth until I sold.'",
+      "Alonso buys low, yells at clouds.",
+      "Russell: 'Is this my fault?' No comment.",
+      "FIA under investigation by itself.",
+      "Norris memes himself into profit.",
+    ];
+
+    function updateTicker() {
+      const tickerLine = document.getElementById("ticker-line");
+      tickerLine.textContent = newsHeadlines.join("   •   ");
+    }
+
+    function getRandomPrice() {
+      return (Math.random() * 100 + 50).toFixed(2);
+    }
+
+    function renderMarket() {
+      const market = document.getElementById('market');
+      market.innerHTML = '';
+
+      drivers.forEach((driver, index) => {
+        const card = document.createElement('div');
+        card.className = 'stock-card';
+        card.innerHTML = `
+          <div class="driver-name">${driver.name}</div>
+          <div class="price" id="price-${index}">$${driver.price}</div>
+          <div class="buttons">
+            <button onclick="buyStock(${index})">Buy</button>
+            <button class="sell" onclick="sellStock(${index})">Sell</button>
+          </div>
+        `;
+        market.appendChild(card);
+      });
+    }
+
+    function updatePrices() {
+      drivers.forEach((driver, index) => {
+        const priceEl = document.getElementById(`price-${index}`);
+        const oldPrice = parseFloat(priceEl.textContent.replace('$', ''));
+        const change = (Math.random() * 10 - 5).toFixed(2);
+        driver.price = Math.max(1, (parseFloat(driver.price) + parseFloat(change))).toFixed(2);
+        priceEl.textContent = `$${driver.price}`;
+        if (driver.price > oldPrice) {
+          priceEl.classList.add('flash-up');
+          setTimeout(() => priceEl.classList.remove('flash-up'), 500);
+        } else if (driver.price < oldPrice) {
+          priceEl.classList.add('flash-down');
+          setTimeout(() => priceEl.classList.remove('flash-down'), 500);
+        }
+      });
+    }
+
+    function buyStock(index) {
+      const driver = drivers[index];
+      alert(driver.buyQuote);
+    }
+
+    function sellStock(index) {
+      const driver = drivers[index];
+      alert(driver.sellQuote);
+    }
+
+    renderMarket();
+    updatePrices();
+    setInterval(updatePrices, 3000);
+    updateTicker();
+  </script>
+
+</body>
+</html>
